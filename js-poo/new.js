@@ -14,7 +14,7 @@ function User(nome, email) {
 
 // "novoUser" agora é um OBJETO, criado a partir da FUNÇÃO CONSTRUTORA 
 const novoUser = new User('Juliana', 'j@j.com');
-console.log(novoUser);
+console.log('NOVOUSER: ', novoUser);
 console.log(novoUser.exibirInfo());
 
 

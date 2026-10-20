@@ -1,0 +1,312 @@
+INICIANDO OS SERVIDORES:
+Para acompanhar a aula certinho é necessário inicializar DOIS servidores: front e back end.
+*** SERÃO PRECISO DOIS TERMINAIS DIFERENTES, UM PARA CADA SERVIDOR ***
+INICIALIZANDO O SERVIDOR DO BACK END: Dentro da pasta "api-alurabooks", digita-se no terminal: npm run start-auth
+INICIALIZANDO O SERVIDOR DO FRONT END: Dentro da pasta "curso-react-alurabooks", digita-se no terminal: npm start
+
+
+
+
+
+PARA VERMOS HTTP NO FRONT END: inspect > network (ou rede) e monitorar os logs que são requisitados. No caso do exemplo utilizado, o front requisitou os dados da aba "cadastre-se" do site, o que gerou um request para o back-end, inclusive enviando os dados, em formato de JSON, das informações contidas nos campos de "cadastre-se".
+Ao clicar na requisição (que tem o nome REGISTRAR), aparecerão algumas abas e, dentre elas:
+ - "cabeçalhos (ou header)": podem-se checar informações do tipo REQUEST METHOD e STATUS CODE
+ - "conteúdo (ou content)": o JSON recebido com as informações digitadas nos campos de "cadastre-se"
+
+
+
+
+
+SIGLA HTTP: Hyper Text Transfer Protocol
+ - O HTTP SE ENCONTRA NA CAMADA DE "APLICAÇÃO" (no que diz respeito às camadas da internet), ele é um PROTOCOLO da camada de aplicação e se encontra ENTRE cliente e servidor.
+ - Um PROTOCOLO é uma CONVERSA/interações que seguem REGRAS;
+ - A conversa é sempre de um cliente para um servidor. Ou seja, limitado a sempre DUAS entidades
+ - O protocolo HTTP segue o modelo Client-Server, ou seja, a comunicação acontece sempre entre duas entidades com papéis bem definidos: uma é o cliente, e a outra é o servidor. O cliente sempre realiza as requisições, e o servidor envia as respostas.
+ - O PROTOCOLO HTTP É BASEADO EM MENSAGENS DE TEXTO
+ - O HTTP foi criado para estabelecer regras de comunicação entre o modelo Cliente-Servidor que funciona na Web. Ele é responsável por definir a forma de como os dados são trafegados na rede através de várias regras.
+ - TCP (Transmission Control Protocol Internet Protocol): o HTTP RODA sobre a camada do TCP, a camada de transporte
+ - O protocolo HTTP define como as mensagens são formatadas e transmitidas, e como os navegadores e servidores devem responder a vários comandos.
+
+
+
+
+
+PORTAS: é o que vem depois do dos pontos, no exemplo localhost:3000, onde "3000" seria a porta
+ - 80: Porta padrão HTTP
+ - 443: Padrão HTTPS
+ - de 1023* até 65535: livres para uso
+ - Portas entre 0 e 1023 são reservadas para serviços padronizados
+ - Diferentes portas permitem que executemos mais de um servidor no mesmo computador ao mesmo tempo
+
+
+
+
+
+URL (Uniform Resource Locator), pode ser dividida em:
+ - http (protocolo)
+ - site.com.br (servidor)
+ - /link/coisa (recurso: caminhos ou CAMINHO RAIZ, que normalmente é o que vem depois do servidor)
+
+
+
+
+
+DNS (Sistema de Nomes de Domínios)
+ - O domínio é o nome do site na web e serve para facilitar a navegação do usuário, que precisa lembrar apenas do nome do site, e não do seu endereço IP.
+ - Na verdade, TODOS os dispositivos precisam de um endereço IP para se conectar à internet. Porém, não é "rentável" ficar decorando IPs para acessar sites. Então, o DNS **ASSOCIA** um NOME (daí o "nome" em DNS) ao IP de um dispositivo, facilitando o acesso.
+ - Localhost funciona apenas dentro de nosso próprio dispositivo.
+ - * SERVIDOR DNS: Existe um grande servidor DNS onde ficam armazenados os IPs e os NOMES dos domínios, ASSOCIADOS aos IPs.
+ - Quando acessamos um site (PELO SEU NOME), fazemos UMA PERGUNTA ao servidor DNS, sobre QUAL É O IP do site que queremos acessar e, então, o servidor procura o IP associado ao nome fornecido e retorna esse IP. Sabendo o endereço IP, o cliente pode estabelecer uma comunicação HTTP.
+ - O DNS realiza a tradução do nome de um domínio para o endereço de IP. Existem vários servidores DNS no mundo e é fundamental para a nossa web o funcionamento deles.
+
+
+
+
+TELNET (para fazer uma requisição via terminal, que gerará um token), que não consegui fazer funcionar pois o cmd parece ruim pra isso:
+
+ POST /public/login HTTP/1.1      ---> LINHA INICIAL
+ Content-Type: application/json
+ Content-length: 45
+ 
+ {"email": exemplo@alura.com.br, "senha": "123"}
+
+
+
+*O formato das mensagens HTTP:
+ * REQUEST (REQUISIÇÃO):
+
+ POST /public/login HTTP/1.1      ---> LINHA INICIAL (Requisição em POST)
+ Host: localhost    ---> CABEÇALHOS (HEADERS)
+ Content-Type: application/json    ---> CABEÇALHOS (HEADERS)
+ Content-length: 45    ---> CABEÇALHOS (HEADERS)
+ 
+ {"email": exemplo@alura.com.br, "senha": "123"}     ---> body (CORPO DA REQUISIÇÃO)
+
+ * RESPONSE (RESPOSTA): De maneira muito similar, temos a RESPOSTA DA REQUISIÇÃO:
+ HTTP/1.1 200 OK      ---> LINHA INICIAL
+ X-Powered-By: Express    ---> CABEÇALHOS (HEADERS)
+ Vary: Origin, Accept encoding    ---> CABEÇALHOS (HEADERS)
+ (...)    ---> CABEÇALHOS (HEADERS)
+ Content-Type: application/json    ---> CABEÇALHOS (HEADERS)
+ Content-Length: 364    ---> CABEÇALHOS (HEADERS)
+ {     ---> body (CORPO DA REQUISIÇÃO)
+    "access_token": (é gerado um token, uma sequência de números/letras),     ---> body (CORPO DO RESPONSE)
+    (...)
+ }     ---> body (CORPO DA REQUISIÇÃO)
+
+ NOTA: Cabeçalhos headers podem conter mais informações do que o mostrado no exemplo acima
+ ***** O OBJETIVO É APRENDER QUE AS MENSAGENS HTTP TÊM ESSE FORMATO ESPECÍFICO DE CABEÇALHO E CORPO *****
+
+
+
+
+
+POSTMAN: o Postman facilita o dia-a-dia de uma pessoa desenvolvedora, visto que auxilia no teste e consumo de APIs através dos métodos de requisição HTTP. Os principais são: GET e POST.
+
+ *GET: É um MÉTODO HTTP usado para buscar um recurso específico. Retorna apenas dados. O GET OBTÉM INFORMAÇÕES.
+
+ *POST: É um MÉTODO HTTP usado para enviar dados a um determinado recurso. O método POST tem um significado de CRIAR NOVAS COISAS que, no caso do exemplo, enviamos as informações de um login (no formato JSON, por exemplo) e CRIA-SE UM TOKEN (no caso do exemplo) como uma informação retornada às informações enviadas. *ENVIA-SE INFORMAÇÕES DE LOGIN E, A PARTIR DISSO, CRIA-SE (É RETORNADO) UM TOKEN DE ACESSO (no caso do exemplo)*.
+ É utilizado principalmente para enviar dados para o servidor, como no preenchimento de um formulário ou no envio de um novo registro para ser criado em um banco de dados.
+ 
+ O método POST serve, em termos gerais, para enviar dados para o servidor processar. Dependendo de para onde você aponta essa requisição, o comportamento do backend muda:
+ 
+ 1. Geração de Token (Autenticação)
+ Como funciona: Você faz um POST para uma rota como /api/login ou /api/auth, enviando credenciais (como e-mail e senha).
+ 
+ O que o servidor faz: Ele valida se as credenciais estão corretas. Se estiverem, ele gera e devolve um token (como um JWT) para que você possa usá-lo em futuras requisições autenticadas.
+ 
+ Vai para o banco? Geralmente ele apenas consulta o banco para verificar se o usuário existe e confere a senha, mas o foco principal da resposta é retornar o token, não salvar um novo registro.
+ 
+ 2. Cadastro / Envio de Informações
+ Como funciona: O front-end pega os dados preenchidos em um formulário de cadastro (nome, e-mail, telefone) e faz um POST para uma rota como /api/usuarios ou /api/cadastros.
+ 
+ O que o servidor faz: Ele pega esses dados, valida as informações e salva um novo registro diretamente no banco de dados.
+ 
+ Retorno: Geralmente ele responde com uma confirmação de que o registro foi criado com sucesso (código 201 Created).
+ 
+ Resumo
+ Pense no POST como uma ferramenta genérica (por exemplo, uma chave de fenda). Você usa a mesma ferramenta para parafusar a tampa de um aparelho (gerar o token) ou para montar uma prateleira na parede (salvar no banco). A ferramenta é a mesma, mas a "peça" e o resultado final mudam de acordo com o lugar onde você a aplica.
+
+ Body: para fazermos um POST e gerar token, será necessário incluir as informações que queremos enviar para que seja recebido o token. Tendo colocado o link, clica-se em BODY, seleciona-se RAW e depois JSON (assumindo que o formato que queremos enviar seja um json) e, então, escreve-se o JSON na área que será aberta
+
+ ******* NOTA: TANTO "GET" QUANTO "POST" SÃO CONSIDERADOS MÉTODOS DE REQUISIÇÃO*************
+
+
+
+
+
+
+******** PRINCIPAIS MÉTODOS HTTP (CREIO QUE SEJA O FAMOSO "CRUD"):
+
+ POST: Criar (create)
+ GET: Ler (read) 
+ PUT: Atualizar (update)
+ DELETE: Apagar (delete)
+
+
+
+
+
+
+
+ACCESS TOKEN (código de acesso):
+ A ideia do token é que nos permita que acessemos as informações do usuário específico, o qual utilizamos as informações para fazer um POST e gerar o token. Tais informações poderiam ser, por exemplo, informações da página da conta do usuário no site (que mostram dados de compras, pedidos, coisas assim).
+
+ - SERVIDOR STATELESS: Servidores que não guardam estado, que não lembram(?)
+
+ - CONFIGURANDO ACCESS TOKEN: Como existem servidores stateless, é necessário informar o token toda vez. Para fazermos um GET e lermos as informações de um usuário via o token gerado, deve-se na aba HEADERS, "configurar" as abas de KEY e VALUE, onde em KEY inserimos (digitamos) ****Authorization**** e, em VALUE, inserimos Bearer -espaço literal- TOKEN (insere-se o token recuperado no POST). 
+ ENTÃO: ABA Headers > KEY: Authorization, VALUE: Bearer -ESPAÇO LITERAL- TOKEN
+
+ ** OU, O MAIS FÁCIL, QUE APARENTA SER UM MÉTODO MAIS RECENTE:
+
+ ABA Authorization > Type: selecionar Bearer Token > colar o Token na ABA Token
+ 
+ - NOTA 1: **O MÉTODO UTILIZADO É O GET, POIS QUEREMOS APENAS LER AS INFORMAÇÕES**
+ - NOTA 2: NO EXEMPLO DADO, A URL PARA FAZER O GET FOI http://localhost:8000/pedidos
+
+ Com isso, pode-se recuperar as informações do front-end, em formato de JSON, da parte das informações da conta do usuário (compras, pedidos etc).
+
+ COOKIES: Cookies são mecanismos do HTTP, que são utilizados no HEADERS DO HTTP para que o servidor peça que o cliente SALVE AS INFORMAÇÕES, para que sejam utilizadas posteriormente para "lembrar o servidor" novamente.
+
+
+
+
+RESPONSE STATUS CODES (Códigos de resposta):
+ Status: 200, OK, significa que obtivemos êxito na requisição.
+ Status: 400, BAD REQUEST
+ Status: 401, Unauthorized
+
+ Os códigos estão organizados por "classes". Logo, podemos generalizar e saber do que um código se trata apenas olhando para o primeiro número
+
+ CODES QUE COMEÇAM COM 1: Usados menos frequentemente, porém, em trocas de protocolo (HTTP para HTTPS) podemos nos deparar com o código *101*
+ CODES QUE COMEÇAM COM 2: Quando algo DÁ CERTO
+ CODES QUE COMEÇAM COM 3: Códigos de REDIREÇÃO
+ CODES QUE COMEÇAM COM 4: Códigos de ERRO, normalmente querem dizer que o CLIENTE fez algo errado (Exemplo: 400 bad request, 404 Not found, 401 Unauthorized)
+ CODES QUE COMEÇAM COM 5: Códigos de ERRO DE SERVIDOR (Exemplo: 502 Bad gateway, 500 Internal server error)
+
+ - Link para documentação do HTTP, onde estão os status codes (Procurar no CTRL F por "Status codes"): https://www.rfc-editor.org/info/rfc9110/#section-15
+ ou, de FORMA RESUMIDA: https://www.w3schools.com/tags/ref_httpmessages.asp
+
+
+
+
+OPENSSL:
+ Dentre outras coisas, serve para criar chaves privadas e certificados digitais (pelo visto, até então, é com isso que configurase o protocolo de segurança HTTPS).
+
+ - OBS: Foi mostrado na aula que dados de uma requisição, sem o protocolo de segurança HTTPS, foram "interceptados" usando WireShark. Aparentemente, com apenas o protocolo HTTP, é possível interceptar uma requisição feita via protocolo http, o que faz com que os dados usados na requisição fiquem expostos.
+
+ - Gerando identidade e chave de criptografia para o projeto (usar no terminal *CMD*, dentro da pasta raiz da API, api-alurabooks): openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout server.key -out server.crt
+ - Tendo feito isso, serão gerados DOIS NOVOS arquivos "server.key" e "server.crt" (crt de certificado), que, aparentemente, são arquivos/módulos contendo o HTTPS
+ - Após isso, no arquivo "server.js" onde é o principal arquivo do servidor, importa-se o módulo https (const https = require('https'))
+ - Então, "envelopa-se" o conteúdo do servidor nesse novo módulo importado, que é o HTTPS, onde a parte do código (geralmente no final do código do servidor) "server.listen(8000, () => {})" deverá ser alterado e incluído o módulo HTTPS no código, que ficará assim:
+
+ https.createServer(
+  {
+    key: fs.readFileSync('server.key'),
+    cert: fs.readFileSync('server.crt')
+  },
+  server
+ ).listen(8000, () => {
+   console.log("API disponível em https://localhost:8000")
+ })
+ 
+ ***** NOTA: Por algum motivo, tanto quanto os requests no postman quanto cadastrar usuários não funcionam quando usando o servidor com HTTPS, apenas com o servidor HTTP normal.
+
+
+
+
+
+PARÂMETROS (NA URL) COM GET E POST:
+
+ - *GET:
+ - O caractere de interrogação (?) em uma URL serve para indicar o início dos parâmetros de consulta (também conhecidos como query string ou query params). Ele é o divisor de águas entre o endereço do recurso (o caminho da página ou API) e os dados que você está enviando junto com a requisição. O método GET é usado para solicitar dados do servidor e é o mais comum para se usar "?".
+ - "?": Sinaliza para o servidor: "Tudo o que vier daqui em diante são dados/parâmetros".
+
+ - Exemplo: https://exemplo.com/busca?termo=teclado&preco=maximo
+ - termo=teclado: O primeiro parâmetro (chave=valor), onde "termo" é uma variável/propriedade e "teclado" é seu valor.
+ - &: E comercial, usado para separar múltiplos parâmetros.
+ - preco=maximo: O segundo parâmetro.
+
+ - *POST:
+ - Pode acontecer, mas não é comum no caso de querermos enviar/cadastrar/criar algo usarmos isso como parâmetro na URL, pois normalmente passa-se uma quantidade muito maior de informação. Para isso, então, utiliza-se o CORPO DA MENSAGEM (BODY, utilizando JSON etc) para enviar as informações para o servidor.
+ - BODY (talvez seja considerado também um parâmetro): Normalmente onde estará o conteúdo a ser enviado (provavelmente um JSON). Seleciona-se o BODY, então "raw" e depois "JSON".
+
+ - Pensando agora em outro exemplo, mais complexo, poderíamos ter a seguinte URL:
+ http://eletronicos.com/products?search=TV&maxPrice=1000&brand=ACME&model=XPTO&delivery=free&
+ Nesse caso, a URL representa uma busca por uma TV da marca ACME e modelo XPTO, com preço máximo de R$ 1.000,00 e taxa de entrega grátis. O interessante de ter os parâmetros na URL, é que além de ficar óbvio que o request é um GET, fica fácil para o usuário compartilhar a busca que ele fez, pois é só copiar e colar a URL já com todos os parâmetros. Se utilizássemos POST, ou qualquer outro método onde os parâmetros vão no corpo da mensagem, isso não seria possível.
+
+ RESUMINDO: 1. GET: Query Params (/livros?categoria=1), 2. POST: Corpo da mensagem (usando JSON ou outro formato lá disponível)
+
+ *******PARÂMETROS NO POSTMAN: Podemos também, alternadamente, passar esses parâmetros ao próprio POSTMAN, na aba "Params". É inclusive notado que, no postman, quando escrevemos parâmetros na URL, a aba "Params" é autocompletada com os parâmetros que foram escritos na URL
+
+
+
+
+ACCEPT:
+ - Accept é um parâmetro que pode ser usado NO CABEÇALHO de uma requisição para informar o TIPO DE DADO que queremos que seja RETORNADO NA REQUISIÇÃO. No postman, pode ser passado na aba "HEADERS"
+
+
+
+
+CONTENT-TYPE:
+ - Content-type é, como o nome mesmo já diz, o FORMATO (vide "TYPE") do CORPO da mensagem (seja recebido ou enviado?). Pode ser checado na aba HEADERS DEBAIXO (onde mostra o status code). Lá, mostrará se os dados são JSON, html etc.
+ - Content-type também é uma função/método (usado no arquivo server.js, em um código que mostra a quem utiliza a API a quais os endereços devem ser feitos os GETs e os POSTs, exemplo: http://localhost:800/public/docs) que especifica o tipo do conteúdo
+
+
+
+
+
+
+
+******** EM UM PROJETO, ONDE/COMO DEVEMOS SABER PARA QUAIS CAMINHOS/URL DEVEMOS FAZER REQUISIÇÕES:
+
+ - No arquivo "server.js", foi configurado uma página HTML, dentro do próprio projeto, com uma "mini documentação", para informar quais CAMINHOS/URLS poderão ser feitas REQUISIÇÕES.
+
+ - PELO QUE EU ENTENDI: Normalmente, em projetos, há uma DOCUMENTAÇÃO PARA A API DO PROJETO, onde irão conter os CAMINHOS/URLs para onde poderão ser feitas as requisições. A forma mais profissional e recomendada é consultar a documentação oficial do projeto. Geralmente, as equipes backend utilizam ferramentas para gerar e manter isso atualizado:
+
+ Swagger / OpenAPI: É a ferramenta mais popular. Ela gera uma interface web interativa (geralmente em http://localhost:3000/docs ou /swagger-ui.html) onde você vê todas as rotas disponíveis, quais métodos usar (GET, POST, PUT, DELETE), os parâmetros necessários e até testar direto pelo navegador.
+ **** NO CASO DO EXEMPLO DO PROJETO, A "DOCUMENTAÇÃO" ESTÁ EM: http://localhost:8000/public/docs
+
+ - Em quase todos os projetos profissionais estruturados, existe essa documentação (ou "contrato da API"). Nela, você encontra mastigado:
+
+ A URL Base: O endereço principal do servidor (ex: [https://api.empresa.com/v1](https://api.empresa.com/v1)).
+ Os Endpoints (Caminhos): As extensões para cada ação (ex: /usuarios, /produtos/12).
+ Os Métodos HTTP: Se você deve usar GET para buscar, POST para criar, PUT/PATCH para atualizar, ou DELETE para apagar.
+ O que enviar (Payload/Parâmetros): Quais dados o servidor espera receber no corpo da requisição ou na URL.
+ O que esperar de volta (Response): O formato da resposta que o servidor vai te devolver (geralmente em JSON).
+
+ Sempre que entrar em um projeto novo, pergunte logo de cara aos desenvolvedores sêniors ou à liderança técnica: "Onde fica a documentação da API ou o Swagger deste projeto?". Isso vai te poupar horas de trabalho e adivinhar caminhos!
+
+
+
+
+
+
+HTTP/1.1 VS HTTP/2 VS HTTP/3
+
+ * HTTP/1.1:
+ - As requisições são SEQUENCIAIS: Um request precisa terminar/finalizar para que outro possa ser feito (no contexto de uma conexão TCP, que pode ser imaginada como um "tubo" por onde as requisições passam, ou seja, quando uma é mandada, precisa esperar chegar para mandar outra. Algo parecido pode ser visto no inspecionar, na aba network/rede, onde há o gráfico, onde cada linha horizontal indica uma conexão TCP). Então, são criadas várias conexões em paralelo, para permitir mais de um request http ao mesmo tempo (que, ao meu ver, pode ser "lento", talvez);
+ - Request obrigatório;
+
+
+ * HTTP/2: 
+ - MULTIPLEXAÇÃO: Pega todos os requests que foram feitos PARALELAMENTE e JUNTA TODOS NA MESMA CONEXÃO TCP, a fim de melhorar a performance da aplicação. Faz vários requests ao mesmo tempo dentro de uma quantidade menor, ou às vezes só de uma conexão TCP, o que economiza recursos, fazendo com que seja mais rápido;
+ - SERVER PUSH (um tipo de configuração, uma feature);
+ - CABEÇALHOS BINÁRIOS: Os cabeçalhos binários introduzidos pelo HTTP/2 melhoram a performance, pois isso reduz o número de bytes transmitidos pela rede. Compactar os cabeçalhos realmente otimiza o uso da rede, e tende a deixar as trocas de mensagens HTTP mais rápidas.
+
+ - A DIFERENÇA ENTRE OS DOIS PODE SER NOTADA NA QUANTIDADE DE REQUISIÇÕES PARALELAS (vide gráfico na aba Network/Rede, no Inspect)
+
+
+ * HTTP/3 (QUIC):
+ - O HTTP/3 usa uma VARIAÇÃO (e uma evolução) do UDP, que se chama QUIC. O QUIC INCLUI O TLS. O QUIC também permite criar conexões HTTPS. O HTTP/3 melhora ainda mais o desempenho do HTTP e as suas principais mudanças não são na camada de aplicação (onde roda o HTTP), mas, sim, na camada de transporte.
+ - A principal mudança do HTTP/3 é o uso do QUIC para enviar mensagens HTTP/2. Já o QUIC, por sua vez, é baseado no UDP, e é mais eficiente do que usar o TCP. Para conseguir isso, o QUIC introduz o mínimo de funcionalidade necessária para obter confiabilidade nas mensagens (como ocorre no TCP), mas sem sacrificar a performance.
+
+
+
+
+EM GERAL, SOBRE O HTTP:
+
+ - O HTTP é um protocolo que segue o modelo request-response;
+ - Ele funciona na camada de aplicação;
+ - As mensagens são divididas em cabeçalho e corpo;
+ - Temos métodos nas requisições, e status codes nas respostas.

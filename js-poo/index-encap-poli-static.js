@@ -188,6 +188,7 @@ class UsuarioExemplo {
     UsuarioExemplo.count++
   };
 
+  // GET para encapsular o resultado da propriedade estática "count" e tornar possível o acesso à propriedade através das instâncias criadas a partir da classe.
   get count() {
     if (this.role === 'a') {
       return UsuarioExemplo.count
@@ -199,6 +200,12 @@ class UsuarioExemplo {
 const usuario1 = new UsuarioExemplo('abc', 'a');
 const usuario2 = new UsuarioExemplo('bcd', 'a');
 const usuario3 = new UsuarioExemplo('bfcd');
+
+// Acesso ao encapsulamento da propriedade via um GETTER (através da instância)
 console.log(usuario1.count);
 console.log(usuario2.count);
 console.log(usuario3.count);
+
+// Acessa a propriedade estática
+console.log(UsuarioExemplo.count)
+
