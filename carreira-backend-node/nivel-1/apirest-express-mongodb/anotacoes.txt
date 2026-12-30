@@ -1,0 +1,23 @@
+
+REST:
+ - REST é um acrônimo para "REPRESENTATIONAL STATE TRANSFER".
+ - O termo REST (representational state transfer ou transferência de estado representacional) representa um padrão para desenvolvimento de APIs web utilizando o protocolo *HTTP* para transmissão de dados.
+ - REST são PRINCÍPIOS DE APLICAÇÕES DISTRIBUÍDAS. Um dos princípios é que a comunicação ocorra entre CLIENTE E SERVIDOR (já que usa HTTP), onde servidor é dado como "quem possui recursos" e cliente é dado como "quem requer recursos". Porém, um dado servidor também pode "agir" como cliente quando faz alguma requisição para um OUTRO servidor que, por sua vez, torna-se o servidor nessa requisição (Exemplo: o servidor que hospeda meu site faz uma requisição a um outro servidor externo, como talvez para uma outra API). Logo, independente do que for, quem faz uma requisição SEMPRE será o cliente e quem providencia tal informação sempre será o servidor, mesmo que seja uma relação de front-end para o back-end, ou do servidor back-end para um outro servidor externo.
+ - Stateless (sem estado): o REST diz que o servidor NÃO DEVE guardar dados de conexões ativas de clientes.
+
+
+
+
+PRIMEIROS PASSOS/ARQUIVOS PARA CRIAR UMA API QUE IRÁ DISPONIBILIZAR INFORMAÇÕES PARA OUTRAS PARTES DO SISTEMA:
+ - 1. PACKAGE.JSON: com npm init -y
+ - 2. SERVER.JS: Criar um arquivo que será o SERVIDOR para rodar/hostear a API, para que possa servir/fornecer os dados e servir de ponto de conexão. O servidor será um servidor HTTP local (que simula um servidor que está na internet fornecendo informações).
+
+ - Sempre que criamos um projeto Node.js do zero ou começamos a trabalhar em um projeto já existente, o primeiro arquivo que criamos ou que consultamos é o package.json.
+
+ - O arquivo package.json é o arquivo ***PRINCIPAL*** de qualquer projeto em Node.js. É utilizado como arquivo manifesto, centralizando todas as informações necessárias para entender os componentes de um projeto, por exemplo:
+ 
+ - Bibliotecas e dependências utilizadas em produção e desenvolvimento.
+ - Scripts utilizados pelo projeto para executar o projeto, como subir servidores, rodar testes, compilar arquivos para produção etc.
+ - Informações sobre versionamento, repositório do código, contato do time responsável.
+ - Informações sobre configurações diversas.
+ - Dados necessários para a publicação do pacote no NPM (gerenciador de pacotes do Node.js).
