@@ -62,7 +62,7 @@ class LivroController {
             // Basicamente, faz uma comparação de chave e valor do objeto passado como parâmetro com a propriedade/valor existente em um documento. Em uma busca simples, o Mongoose/MongoDB pega cada par chave: valor do objeto que você passou e verifica se o documento tem aquela propriedade com aquele mesmo valor.
             // **** BOA SACADA COM SPREAD OPERATOR: Como "req.query" é um OBJETO com propriedades de chave/valor que foram digitadas como query parameters, utilizar o SPREAD OPERATOR de "req.query" COMO PARÂMETRO DE FIND é uma boa ideia, pois o spread irá espalhar todas as propriedades e seus valores, captando assim TUDO DE UMA VEZ e QUALQUER PROPRIEDADE DE CHAVE/VALOR que for recebido como query parameter, seja apenas um ou vários parâmetros (evitando também, como foi utilizado no exemplo, que usemos nomes de chave de propriedade HARD CODED).
             // OU, PENSANDO MELHOR, SIMPLESMENTE PASSAR "REQ.QUERY" TAMBÉM JÁ FUNCIONA...
-            const livroAchado = await livro.find(req.query);
+            const livroAchado = await livro.find({editora: editora});
             res.status(200).json(livroAchado);
         } catch (erro) {
             res.status(500).json({ message: `${erro.message}: Falha na requisição.` });
